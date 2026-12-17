@@ -34,6 +34,7 @@ export class Anfitrion {
   }
 
   cambio(motivo) {
+    if (this.cerrada) return;
     this.alCambiar(motivo);
     clearTimeout(this.demora);
     // Las respuestas del jurado llegan en montón: se juntan en un solo aviso.
@@ -49,6 +50,7 @@ export class Anfitrion {
   }
 
   mensaje({ de, tipo, datos: d }) {
+    if (this.cerrada) return;              // las despedidas llegan cuando la sala ya se cerró
     const j = this.juicio;
     if (!d || typeof d !== 'object') d = {};
     if (tipo === 'hola') { j.entrar({ id: de, nombre: d.nombre, pj: String(d.pj || 'zoila') }); this.publica(); return; }
@@ -70,6 +72,7 @@ export class Anfitrion {
   expulsar(id) { this.juicio.expulsar(id); this.canal.enviar('fuera', { a: id }); }
 
   cerrar() {
+    this.cerrada = true;
     clearInterval(this.reloj);
     clearTimeout(this.demora);
     this.canal?.enviar('fin', { sid: this.sid });
