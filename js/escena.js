@@ -106,7 +106,7 @@ export class Escena {
       if (t - (this.antes || 0) < 30 || !this.el.isConnected) return;
       this.antes = t;
       if (this.zoom) {
-        const k = Math.min(1, (t - this.zoom.t) / 320), z = this.zoom;
+        const k = Math.max(0, Math.min(1, (t - this.zoom.t) / 320)), z = this.zoom;      // `t` puede ser anterior al arranque si el equipo va lento
         this.medidas(z.de + (z.a - z.de) * (1 - (1 - k) ** 3), this.el.clientHeight / this.el.clientWidth);
         if (k === 1) { this.zoom = null; this.ajusta(); }
       }

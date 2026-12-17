@@ -68,14 +68,24 @@ export class VistaJuicio {
     this.cabe();
   }
 
-  /** Que las cuatro opciones quepan sin deslizar: si no, se aprieta la foja y se encoge la escena. */
+  /**
+   * Que las cuatro opciones quepan sin deslizar: primero se encoge la escena, luego la letra.
+   * En el celular parado, el hueco que quede abajo se le regresa a la escena.
+   */
   cabe() {
     const c = this.el.classList, m = this.mesa, f = this.e?.fase, sobra = () => m.scrollHeight > m.clientHeight + 3;
-    if (f === 'fallo' || this.papel === 'host') return;
-    c.remove('apretado', 'muy');
-    if (f !== 'pregunta' || !sobra()) return;
-    c.add('apretado');
-    if (sobra()) c.add('muy');
+    if (f === 'fallo') return;
+    const clave = f === 'pregunta' ? [this.e.foja, innerWidth, innerHeight].join() : '';
+    if (clave && clave === this.medida && !sobra()) return;            // ya estaba acomodada: que no brinque
+    this.medida = clave;
+    c.remove('baja', 'apretado', 'muy');
+    this.el.style.removeProperty('--ae');
+    if (!clave) return;
+    for (const n of ['baja', 'apretado', 'muy']) { if (!sobra()) break; c.add(n); }
+    if (!matchMedia('(max-width: 859px) and (orientation: portrait)').matches || !this.hoja) return;
+    const fin = this.hoja.offsetTop + this.hoja.offsetHeight - (this.hoja.offsetParent === m ? 0 : m.offsetTop);
+    const hueco = m.clientHeight - fin - 14;
+    if (hueco > 16) this.el.style.setProperty('--ae', Math.round(Math.max(this.escena.el.clientHeight, Math.min(this.escena.el.clientHeight + hueco, innerHeight * .4))) + 'px');
   }
 
   /** En computadora la foja tapa media pantalla: la cámara se abre mientras hay pregunta. */

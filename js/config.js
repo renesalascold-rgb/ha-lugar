@@ -14,6 +14,9 @@ export const RELEVOS = globalThis.HL_RELEVOS || [
 // Dirección pública del juego para los códigos QR. Vacío = la dirección donde está abierto.
 export const SITIO = globalThis.HL_SITIO || '';
 
+// Versión pública, la que se recomienda cuando alguien abre una sala desde la versión de Claude.
+export const PUBLICO = 'https://renesalascold-rgb.github.io/ha-lugar/';
+
 // Con estas palabras se arman los códigos de sala (por ejemplo, TAMAL-4821).
 export const PALABRAS = ('TAMAL NOPAL PLEITO AMPARO TACO CHISME MAZO POZOLE ELOTE ATOLE MOLE COMAL SELLO FOJA TOGA MANGO '
   + 'LIMON PALETA CHURRO BOLILLO LUCHA RELAJO PETATE SALSA ESQUITE QUESO TUNA JICAMA METRO CANICA BALERO TROMPO PALOMA '

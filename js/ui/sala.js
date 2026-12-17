@@ -3,7 +3,7 @@ import { h, vaciar, plural, nombreArchivo, hoy } from '../util.js';
 import { Juicio } from '../motor.js';
 import { Anfitrion } from '../sesion.js';
 import { enClaude } from '../red.js';
-import { SITIO } from '../config.js';
+import { SITIO, PUBLICO } from '../config.js';
 import { listar, muestras, jugables, guardarExp, buscar } from '../expedientes.js';
 import { lee, guarda, borra } from '../almacen.js';
 import { VistaJuicio } from './juicio.js';
@@ -74,7 +74,7 @@ export function sala({ exp: idExp, pendiente } = {}, ir) {
       h('h2', 'Entren con su celular'),
       qr(url, 220),
       h('p.codigo', s.codigo),
-      h('p.nota', enClaude() ? 'Dentro de Claude solo pueden entrar tus propios dispositivos y la gente que invites a este artefacto.' : ['Escaneen el QR, o abran ', h('b', (SITIO || location.host + location.pathname).replace(/^https?:\/\//, '').replace(/\/$/, '')), ' y escriban el código.']),
+      h('p.nota', enClaude() ? ['Dentro de Claude solo entran tus dispositivos y la gente que invites a este artefacto. Para un grupo, abre la sala en ', h('a', { href: PUBLICO, target: '_blank', rel: 'noopener' }, PUBLICO.replace(/^https:\/\/|\/$/g, '')), '.'] : ['Escaneen el QR, o abran ', h('b', (SITIO || location.host + location.pathname).replace(/^https?:\/\//, '').replace(/\/$/, '')), ' y escriban el código.']),
       boton('Copiar liga', () => copia(url, 'Liga copiada'), 'chico claro'));
   }
 
